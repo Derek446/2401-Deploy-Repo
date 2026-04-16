@@ -1,7 +1,6 @@
 
 from django.views.generic import ListView, FormView
-from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
-
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 # import the mixin we created in the core app
 from core.mixins import IsTeacherRoleMixin
@@ -22,7 +21,7 @@ from .forms import AnnouncementForm
 #             {'announcements': announcements}
 #         )
 
-class AnnouncementListView(LoginRequiredMixin, ListView):
+class AnnouncementListView(LoginRequiredMixin,ListView):
     model = Announcement
     template_name = 'announcements/announcement_list.html'
     context_object_name = 'announcements'
@@ -47,7 +46,7 @@ class AnnouncementListView(LoginRequiredMixin, ListView):
 #             return redirect('announcement_list')
 #         return render(request, self.template_name, {'form': form})
 
-class CreateAnnouncementView(LoginRequiredMixin, PermissionRequiredMixin, FormView):
+class CreateAnnouncementView(LoginRequiredMixin, IsTeacherRoleMixin, FormView):
     template_name = 'announcements/create_announcement.html'
     form_class = AnnouncementForm
     success_url = '/announcements/'
